@@ -1,4 +1,4 @@
-# Instagram follower-count updater — runs via Windows Task Scheduler.
+# Instagram follower-count updater - runs via Windows Task Scheduler.
 # Pulls latest, scrapes the live count (residential IP bypasses Instagram's
 # datacenter-IP login wall), and pushes when the number changes so the
 # GitHub Action rebuilds + deploys the site.
@@ -10,9 +10,9 @@ $log = 'scripts\ig-task.log'
 
 # self-heal: if the Playwright browser binary is missing (cache cleaned /
 # version bump), reinstall it once instead of failing silently forever
-$pwBrowser = Get-ChildItem "$env:LOCALAPPDATA\ms-playwright\chromium_headless_shell-*\chrome-headless-shell.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+$pwBrowser = Get-ChildItem "$env:LOCALAPPDATA\ms-playwright\chromium_headless_shell-*\chrome-headless-shell-win64\chrome-headless-shell.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $pwBrowser) {
-  "playwright browser missing — reinstalling" | Out-File $log -Append -Encoding utf8
+  "playwright browser missing - reinstalling" | Out-File $log -Append -Encoding utf8
   npx playwright install chromium 2>&1 | Out-File $log -Append -Encoding utf8
 }
 
