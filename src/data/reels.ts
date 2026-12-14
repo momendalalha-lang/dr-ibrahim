@@ -20,7 +20,7 @@ export const instagramProfile = {
   handle: 'dr.ibrahem_musadaq',
   url: IG,
   name: 'Dr.Ibrahem Hamza',
-  followers: '9,060',
+  followers: '9,063',
   following: '1',
   verified: true,
   bio: {
